@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EvoFit — Assistente Digital Sustentável</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">EvoFit</a>
+      <nav class="nav">
+        <a href="#features">Recursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1 class="reveal" data-delay="1">Treinos inteligentes. Acompanhamento real. Menos papel, mais resultados.</h1>
+          <p class="reveal" data-delay="2">EvoFit une treinos personalizados e gamificação para orientar sua prática, registrar a evolução e manter a motivação — tudo em um app acessível e sustentável.</p>
+          <div class="hero-cta reveal" data-delay="3">
+            <a href="#how" class="btn-primary">Como Funciona</a>
+            <a href="#plans" class="btn-primary" style="margin-left:12px;">Nossos Planos</a>
+          </div>
+          <ul class="hero-benefits reveal" data-delay="4">
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 5h18" stroke="#ffb86b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12h18" stroke="#ffb86b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 19h18" stroke="#ffb86b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Orientações em vídeo direto das máquinas</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v20" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8h14" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Registro automático do progresso</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 6v6l4 2" stroke="#e11d1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Desafios e recompensas para manter a rotina</li>
+          </ul>
+        </div>
+        <div class="hero-card reveal" data-delay="2">
+          <div class="card-stats">
+            <div>
+              <strong>QR Codes ⛶</strong>
+              <span>Vídeos passo a passo nas máquinas</span>
+            </div>
+            <div>
+              <strong>Registro 📝</strong>
+              <span>Histórico e métricas do seu treino</span>
+            </div>
+            <div>
+              <strong>Gamificação 👾</strong>
+              <span>Metas e recompensas que motivam</span>
+            </div>
+          </div>
+          <div class="mock-visual">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="section">
+      <div class="container">
+        <h2>Planos disponíveis</h2>
+        <p class="muted">Escolha o plano que combina com seu ritmo.</p>
+        <div class="plans-grid">
+          <!-- Plano: Básico -->
+          <article class="plan-card reveal" data-delay="1">
+            <h3 class="plan-title">Básico</h3>
+            <div class="plan-price">R$ 10<span class="plan-per">/mês</span></div>
+            <ul class="plan-features">
+              <li>Acesso aos tutoriais via QR</li>
+              <li>Registro básico de treinos</li>
+              <li>Recompensas iniciais</li>
+            </ul>
+          </article>
+
+          <!-- Plano: Pro -->
+          <article class="plan-card reveal" data-delay="2">
+            <h3 class="plan-title">Pro</h3>
+            <div class="plan-price">R$ 19<span class="plan-per">/mês</span></div>
+            <ul class="plan-features">
+              <li>Planos personalizados</li>
+              <li>Histórico avançado e métricas</li>
+              <li>Desafios exclusivos</li>
+            </ul>
+          </article>
+
+          <!-- Plano: Premium -->
+          <article class="plan-card reveal" data-delay="3">
+            <h3 class="plan-title">Premium</h3>
+            <div class="plan-price">R$ 49<span class="plan-per">/mês</span></div>
+            <ul class="plan-features">
+              <li>Suporte e acompanhamento</li>
+              <li>Programas e receitas personalizadas</li>
+              <li>Acesso antecipado a novidades</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section alt">
+      <div class="container">
+        <h2>Calculadora de TMB 🧮</h2>
+        <p class="muted">Calcule sua Taxa de Metabolismo Basal (TMB) para estimar quantas calorias seu corpo gasta em repouso. Use os resultados como orientação para planejar treinos e alimentação.</p>
+
+        <div class="calc-grid">
+          <form id="tmb-form" class="calc-form">
+            <label>Sexo
+              <select id="gender">
+                <option value="male">Masculino</option>
+                <option value="female">Feminino</option>
+              </select>
+            </label>
+
+            <label>Idade
+              <input id="age" type="number" min="10" max="120" value="30">
+            </label>
+
+            <label>Peso (kg)
+              <input id="weight" type="number" min="20" max="300" value="70">
+            </label>
+
+            <label>Altura (cm)
+              <input id="height" type="number" min="100" max="250" value="175">
+            </label>
+
+            <label>Nível de atividade
+              <select id="activity">
+                <option value="1.2">Sedentário (pouco/nenhum exercício)</option>
+                <option value="1.375">Leve (1–3x/sem)</option>
+                <option value="1.55">Moderado (3–5x/sem)</option>
+                <option value="1.725">Intenso (6–7x/sem)</option>
+                <option value="1.9">Muito intenso (trabalho físico pesado)</option>
+              </select>
+            </label>
+
+            <div>
+              <button type="button" id="calc-btn" class="btn-primary btn-block">Calcular TMB</button>
+            </div>
+          </form>
+
+          <div class="calc-result" id="calc-result">
+            <h3>Resultado</h3>
+            <p id="tmb-output">Preencha os campos e clique em calcular.</p>
+            <p id="tdee-output" class="muted"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2>Recursos principais</h2>
+        <div class="features-grid">
+          <article class="feature reveal" data-delay="1">
+            <h3>QR Codes integrados</h3>
+            <p>Abra tutoriais em vídeo na hora certa — menos dúvidas, menos erros.</p>
+          </article>
+          <article class="feature reveal" data-delay="2">
+            <h3>Planos sob medida</h3>
+            <p>Treinos que acompanham seu nível e seus objetivos, dia após dia.</p>
+          </article>
+          <article class="feature reveal" data-delay="3">
+            <h3>Histórico e métricas</h3>
+            <p>Registre treinos, veja progresso e tome decisões baseadas em dados.</p>
+          </article>
+          <article class="feature reveal" data-delay="4">
+            <h3>Motivação gamificada</h3>
+            <p>Desafios, pontuação e recompensas para tornar a jornada mais divertida.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="maps" class="section">
+      <div class="container">
+        <h2>Mapa interativo das academias 🗺️</h2>
+        <div class="plan-card reveal" data-delay="1">
+          <p class="muted">Cada unidade terá um mapa interativo mostrando a localização dos aparelhos e equipamentos. Assim, você encontra rapidamente o equipamento desejado, escaneia o QR Code no local e acessa o tutorial ou registro da série — tudo integrado para facilitar seu treino e economizar tempo.</p>
+          <p class="muted">Benefícios: localização rápida, menos deslocamento na academia, integração com QR Codes por equipamento e experiência mais acessível para iniciantes 👟📱.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section alt">
+      <div class="container">
+        <h2>Como funciona</h2>
+        <ol class="steps">
+          <li class="reveal" data-delay="1">
+            <strong>Escaneie</strong>
+            <p>Leia o QR Code da máquina e assista ao vídeo com a execução correta.</p>
+          </li>
+          <li class="reveal" data-delay="2">
+            <strong>Registre</strong>
+            <p>Os resultados são salvos no app — seu histórico sempre à mão.</p>
+          </li>
+          <li class="reveal" data-delay="3">
+            <strong>Evolua</strong>
+            <p>Compare sessões, ajuste metas e ganhe recompensas por consistência.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 EvoFit • Projeto acadêmico — solução digital e sustentável para treinos.</p>
+      <div class="footer-links">
+        <a href="#">Privacidade</a>
+        <a href="#">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

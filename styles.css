@@ -1,0 +1,490 @@
+/* ==========================
+   Variables
+   ========================== */
+:root {
+  /* Paleta: vermelho e preto */
+  --bg: #070707; /* fundo preto */
+  --card: #0f0f10; /* cartão escuro */
+  --card-variant: #1c1c1c; /* variante um pouco mais clara */
+  --card-contrast: #262627; /* contraste extra para hero card (mais claro) */
+  --accent: #e11d1d; /* vermelho vibrante */
+  --accent-2: #7f1d1d; /* vermelho escuro */
+  --accent-3: #ffb86b; /* laranja suave para contraste */
+  --accent-4: #16a34a; /* verde para ícones de sucesso */
+  --muted: #a8a8a8; /* texto secundário */
+  --muted-2: #8a8a8a; /* tom intermediário */
+  --muted-3: #6f6f6f; /* tom intermediário escuro */
+  --shadow-red: rgba(225,29,29,0.24);
+  --glass: rgba(255,255,255,0.03);
+  --radius: 14px;
+  --container: 1100px;
+  --gap: 24px;
+  --motion-fast: 20ms;
+  --motion-med: 40ms;
+  --motion-slow: 80ms;
+}
+
+/* ==========================
+   Reset / Base
+   ========================== */
+
+* {
+  box-sizing: border-box;
+  user-select: none ;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg), #000000);
+  color: #f4f4f4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ==========================
+   Header
+   ========================== */
+.site-header {
+  backdrop-filter: saturate(140%) blur(6px);
+  position: sticky;
+  top: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.2));
+  z-index: 20;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.nav a {
+  margin-left: 18px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: #fff;
+  background: rgba(225,29,29,0.06);
+  transform: translateY(-1px);
+  transition: transform var(--motion-fast) ease, background var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  padding: 12px 18px;   
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform var(--motion-fast) cubic-bezier(.2,.8,.2,1), box-shadow var(--motion-fast) ease, opacity var(--motion-fast) ease;
+  will-change: transform;
+}
+
+/* Button states */
+.btn-primary:hover,
+.btn-primary:focus{
+  transform: translateY(-1px) scale(1.005);
+  box-shadow: 0 4px 12px rgba(225,29,29,0.12);
+  outline: none;
+}
+
+/* Reveal on scroll helpers */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 40ms cubic-bezier(.2,.9,.2,1), transform 40ms cubic-bezier(.2,.9,.2,1);
+  will-change: transform, opacity;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger helpers */
+.reveal[data-delay="1"] { transition-delay: 0ms; }
+.reveal[data-delay="2"] { transition-delay: 0ms; }
+.reveal[data-delay="3"] { transition-delay: 0ms; }
+
+/* Smooth scroll behavior for browsers that support it */
+html { scroll-behavior: smooth; }
+
+/* ==========================
+   Hero
+   ========================== */
+.hero {
+  padding: 48px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-size: 36px;
+  margin: 0 0 12px;
+  color: #fff;
+}
+
+.hero-text p {
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.hero-benefits{
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-benefits li{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--muted-2);
+  font-weight: 600;
+  font-size: 13px;
+  border: 1px solid rgba(255,255,255,0.02);
+}
+
+.hero-cta a {
+  display: inline-block;
+}
+
+.hero-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.08));
+  background-color: var(--card-contrast);
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(225,29,29,0.06);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.7), 0 6px 20px rgba(225,29,29,0.05) inset;
+  transition: transform 40ms cubic-bezier(.2,.8,.2,1), box-shadow 40ms ease, border-color 40ms ease;
+}
+
+.card-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-stats strong {
+  display: block;
+  color: #fff;
+}
+
+/* Improve contrast for small text inside cards */
+.card-stats span{ color: var(--muted); font-size: 13px; }
+
+/* ==========================
+   Sections & Features
+   ========================== */
+.section {
+  padding: 10px 0;
+}
+
+/* Plans section */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.plan-card {
+  /* Match feature/hero-card visual style for consistency (map card uses same treatment) */
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+  background-color: var(--card-variant);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  transition: transform var(--motion-med) cubic-bezier(.2,.8,.2,1), box-shadow var(--motion-med) ease, border-color var(--motion-med) ease;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+}
+
+.plan-title{ font-size: 20px; margin:0; color: #fff; }
+.plan-price{ font-size: 28px; font-weight:700; color: var(--accent); }
+.plan-per{ font-size: 14px; font-weight:600; color: var(--muted); margin-left:6px; }
+.plan-features{ margin: 0; padding-left: 18px; color: var(--muted); }
+.plan-features li{ margin-bottom:8px; }
+
+.plan-card:hover{ transform: translateY(-6px); box-shadow: 0 26px 46px rgba(225,29,29,0.06); }
+
+/* Ensure map card inherits same hover treatment as other cards */
+.plan-card:hover, .plan-card:focus-within {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 26px 46px var(--shadow-red), 0 10px 22px rgba(0,0,0,0.6);
+  border-color: rgba(225,29,29,0.12);
+}
+
+.muted{ color: var(--muted); }
+.small{ font-size: 13px; }
+
+.section.alt {
+  background: linear-gradient(180deg, rgba(40,8,8,0.03), transparent);
+}
+
+/* Calculator styles */
+.calc-grid{ display:grid; grid-template-columns: 1fr 360px; gap: 20px; align-items:start; margin-top: 16px; }
+.calc-form{ display:flex; flex-direction:column; gap:12px; }
+.calc-form label{ display:flex; flex-direction:column; color:var(--muted); font-weight:600; }
+.calc-form input, .calc-form select{ padding:8px 10px; border-radius:10px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); color:#fff; }
+.calc-form select option{ background: var(--card-variant); color: #fff; }
+.calc-form select:focus{ outline: 2px solid rgba(225,29,29,0.14); }
+
+/* Utility: full width button inside forms */
+.btn-block{ display:inline-flex; width:100%; justify-content:center; }
+.btn-primary.btn-block{ padding:12px 18px; border-radius:12px; }
+
+/* Normalise native button appearance so `.btn-primary` looks same on <button> as on <a> */
+button.btn-primary {
+  border: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Focus/hover for primary buttons implemented for both anchors and buttons */
+button.btn-primary:hover, button.btn-primary:focus{
+  transform: translateY(-1px) scale(1.005);
+  box-shadow: 0 4px 12px rgba(225,29,29,0.12);
+  outline: none;
+}
+.calc-result{ background: var(--card); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.02); }
+.calc-result h3{ margin:0 0 8px; }
+
+@media (max-width: 900px){ .calc-grid{ grid-template-columns: 1fr; } }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.feature {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+  background-color: var(--card-variant);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.02);
+  transition: transform 140ms cubic-bezier(.2,.8,.2,1), box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.feature h3{ margin:0 0 8px; color: #fff; }
+.feature p{ margin:0; color: var(--muted); }
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  gap: 18px;
+}
+
+.steps li {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  flex: 1;
+  transition: transform 140ms cubic-bezier(.2,.8,.2,1), box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.steps li strong{ display:block; margin-bottom:8px; color:#fff; }
+.steps li p{ margin:0; color:var(--muted); }
+
+/* Generic card hover/focus state applied to features, steps and hero card */
+.feature:hover,
+.feature:focus-within,
+.steps li:hover,
+.steps li:focus-within,
+.hero-card:hover,
+.hero-card:focus-within {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 26px 46px var(--shadow-red), 0 10px 22px rgba(0,0,0,0.6);
+  border-color: rgba(225,29,29,0.18);
+}
+
+/* Accessible focus outline */
+.feature:focus-within,
+.steps li:focus-within,
+.hero-card:focus-within {
+  outline: 3px solid rgba(225,29,29,0.08);
+  outline-offset: 6px;
+}
+
+/* ==========================
+   Mock Phone / Visuals
+   ========================== */
+.mockphone {
+  width: 160px;
+  height: 320px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #100000, #230707);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  border: 1px solid rgba(225,29,29,0.06);
+}
+
+.phone-screen {
+  width: 86%;
+  height: 86%;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #220505, #3a0a0a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Icon sizing helper */
+.icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Small image mock in hero card */
+.hero-card .mock-visual{
+  margin-top:12px; display:flex; gap:12px; align-items:center; justify-content:center;
+}
+
+.hero-card img{ width:72px; height:auto; border-radius:10px; box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
+
+/* ==========================
+   Footer
+   ========================== */
+.site-footer {
+  border-top: 1px solid rgba(255,255,255,0.03);
+  padding: 24px 0;
+  margin-top: 40px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-links a {
+  margin-left: 14px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* Small accessibility tweak: make focus visible for links */
+a:focus{ outline: 3px solid rgba(255,255,255,0.06); outline-offset: 4px; }
+
+/* ==========================
+   Responsive
+   ========================== */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plans-grid { grid-template-columns: 1fr; }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 28px 16px;
+  }
+
+  .hero-grid {
+    gap: 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 30px;
+  }
+
+  /* Em telas menores, colocar o card antes do texto (opcional) */
+  .hero-grid > .hero-card {
+    order: -1;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 12px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .hero-text h1 {
+    font-size: 22px;
+  }
+
+  .btn-primary{
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mockphone {
+    width: 130px;
+    height: 260px;
+  }
+}
